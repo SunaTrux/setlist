@@ -93,12 +93,28 @@ body{overflow-x:hidden;}
 header{position:sticky; top:var(--hdr-top, 0px); padding-top:calc(22px + env(safe-area-inset-top,0px));   /* 上の余白は持ち物リストと同じ22px（時計の下のぼかしにタイトルがかからないように） */ background:var(--bg); z-index:10; border-bottom:1px solid var(--border);}
 h1{font-size:20px; margin:0 16px 12px; letter-spacing:.02em;}
 header h1{display:flex; align-items:center; gap:8px;}
-/* タイトル右横の❔：ヘルプを開く（小さく・目立ちすぎない） */
-.help-btn{position:absolute; top:calc(21px + env(safe-area-inset-top,0px)); right:calc(10px + env(safe-area-inset-right,0px)); opacity:var(--hdr-fade, 1); width:32px; height:32px; flex:none; border:none; background:none; color:var(--muted); padding:0; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; border-radius:50%;}
-.help-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
-.help-btn:hover, .help-btn.active{color:var(--accent);}
-.help-top{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
-.help-top h2{font-size:18px; margin:0;}
+/* タイトル右のメニューボタン（設定・ヘルプ）：持ち物リストと同じ形 */
+.menu-btn{position:absolute; top:calc(14px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); opacity:var(--hdr-fade, 1); width:42px; height:42px; flex:none; border:none; background:var(--surface2); color:var(--accent); padding:0; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; border-radius:50%;}
+.menu-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round;}
+.menu-btn:hover, .menu-btn.open{background:var(--border);}
+/* 下にスクロールしてタイトルが隠れたら、メニューボタンはタブの行の右端へ（いつでも設定・ヘルプを開けるように） */
+header nav{padding-right:52px;}
+header.menu-docked .menu-btn{top:calc(var(--nav-top, 0px) + (var(--nav-h, 44px) - 36px) / 2); width:36px; height:36px; opacity:1;}
+header.menu-docked .app-menu{top:calc(var(--nav-top, 0px) + var(--nav-h, 44px) + 4px);}
+.app-menu{position:absolute; right:calc(12px + env(safe-area-inset-right,0px)); top:calc(62px + env(safe-area-inset-top,0px)); z-index:45; min-width:180px; background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 28px rgba(0,0,0,.22); padding:6px; display:flex; flex-direction:column;}
+.app-menu[hidden]{display:none;}
+.app-menu button{display:flex; align-items:center; gap:12px; width:100%; border:none; background:none; color:var(--text); font:inherit; font-size:16px; font-weight:700; text-align:left; padding:13px 14px; border-radius:10px; cursor:pointer;}
+.app-menu button svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; color:var(--muted);}
+.app-menu button:hover, .app-menu button:focus-visible{background:var(--surface2);}
+.app-menu button.on, .app-menu button.on svg{color:var(--accent);}
+/* 設定・ヘルプは全画面：タイトルとタブを隠し、上に見出しと丸い✕を固定 */
+body.fs-page header{display:none;}
+body.fs-page main{padding-top:0;}
+.fs-bar{position:sticky; top:0; z-index:12; display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px; margin-bottom:6px;}
+.fs-bar h2{font-size:20px; margin:0;}
+.fs-x{width:40px; height:40px; flex:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:50%; font-size:22px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+.fs-x:hover{color:var(--accent);}
+@media (orientation:portrait){ html.has-safe-top .fs-bar{padding-top:calc(28px + env(safe-area-inset-top,0px));} }
 .faq-q{font-size:14px; font-weight:700; line-height:1.5;}
 .faq-q::before{content:'Q. '; color:var(--accent);}
 .faq-a{font-size:13px; color:var(--muted); line-height:1.7; margin-top:3px;}
@@ -1116,7 +1132,9 @@ body.st-bar-folded .st-navgrp{bottom:calc(12px + var(--st-sb));}
   header{display:flex; align-items:center; padding-top:calc(6px + env(safe-area-inset-top,0px)); padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px);}
   header h1{font-size:16px; margin:0 16px; white-space:nowrap;}
   header h1 .title-ic{width:18px; height:18px;}
-  header .help-btn{position:static; order:3; opacity:1; margin:0 8px 0 0;}   /* 横向きは1行の右端（タブの右） */
+  header .menu-btn, header.menu-docked .menu-btn{position:static; order:3; opacity:1; margin:0 10px 0 0; width:36px; height:36px;}   /* 横向きは1行の右端（タブの右） */
+  header nav{padding-right:12px;}
+  .app-menu{top:calc(48px + env(safe-area-inset-top,0px));}
   header .tagline-row{display:none;}   /* 横向きは1行にまとめるのでヒント文は出さない */
   nav{flex:1; padding:0 12px 0 0; max-width:none;}
   nav button{padding:8px 0;}
@@ -1170,12 +1188,12 @@ body.st-bar-folded .st-navgrp{bottom:calc(12px + var(--st-sb));}
 <div id="app">
   <header>
     <h1><svg class="title-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-7 12 12.5)"><rect x="5" y="4" width="14" height="17.5" rx="1.6" stroke="currentColor" stroke-width="2"/><path d="M8.5 9.5h7" style="stroke:var(--accent)" stroke-width="2.4"/><path d="M8.5 13.3h7M8.5 17h4.5" stroke="currentColor" stroke-width="2.2"/><path d="M3.6 3.8l3.2 1.6M20.4 3.8l-3.2 1.6" style="stroke:var(--muted)" stroke-width="3"/></g></svg>プレイヤーズセットリスト</h1>
-    <button type="button" class="help-btn" id="help-btn" aria-label="ヘルプ" title="ヘルプ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="メニュー" title="メニュー" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.5h10M7 14.5h7"/></svg></button>
+    <div class="app-menu" id="app-menu" role="menu" hidden><button type="button" role="menuitem" data-menu="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg>設定</button><button type="button" role="menuitem" data-menu="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>ヘルプ</button></div>
     <div class="tagline-row"><p class="tagline" id="app-tagline"></p><button type="button" class="tagline-next" id="tagline-next" onclick="nextTagline()" aria-label="次のヒントに切り替え" title="次のヒント"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
     <nav>
       <button id="tab-lives" class="active"><svg class="tab-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>イベント</span></button>
       <button id="tab-songs"><svg class="tab-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>曲マスタ</span></button>
-      <button id="tab-settings"><svg class="tab-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg><span>設定</span></button>
     </nav>
   </header>
   <main id="main"></main>
@@ -1306,7 +1324,7 @@ if(songsMigrated) saveSongs();
 let livesMigrated = false;
 lives.forEach((l,i) => { if(l.updatedAt===undefined){ l.updatedAt = i; livesMigrated = true; } });
 if(livesMigrated) saveLives();
-const APP_VERSION = '1.91.1';        // セマンティックバージョン（メジャー.マイナー.パッチ）。更新のたびに上げる。CHANGELOG.md と合わせる
+const APP_VERSION = '1.92.0';        // セマンティックバージョン（メジャー.マイナー.パッチ）。更新のたびに上げる。CHANGELOG.md と合わせる
 const APP_RELEASE_DATE = '2026-12-24';
 const SCHEMA_VERSION = 1;  // 保存データの形式番号。データ構造を変えるときに上げ、起動時に古い形式を変換する
 const FEEDBACK_URL = 'https://tally.so/r/9qL0A4';  // 感想フォーム（Tally。バンドマン持ち物リストと共通で、?app= でアプリを自動で選ぶ）
@@ -1341,7 +1359,7 @@ function feedbackUrl(){
   return FEEDBACK_URL + '?app=' + encodeURIComponent(FEEDBACK_APP_NAME) + '&version=' + encodeURIComponent(APP_VERSION) + '&device=' + encodeURIComponent(feedbackDeviceInfo());
 }
 // 各バージョンの公開日（更新履歴の画面に出す。CHANGELOG.md と同じ日付。更新のたびに1行足す）
-const RELEASE_DATES = {"1.91.1":"2026-12-24","1.91.0":"2026-12-24","1.90.1":"2026-12-15","1.90.0":"2026-12-15","1.89.1":"2026-12-07","1.89.0":"2026-11-10","1.88.3":"2026-11-10","1.88.2":"2026-11-10","1.88.1":"2026-11-10","1.88.0":"2026-11-10","1.87.2":"2026-11-08","1.87.1":"2026-11-07","1.87.0":"2026-11-07","1.86.0":"2026-11-04","1.85.0":"2026-11-04","1.84.2":"2026-11-04","1.84.1":"2026-11-03","1.84.0":"2026-11-01","1.83.0":"2026-10-30","1.82.2":"2026-10-30","1.82.1":"2026-10-30","1.82.0":"2026-10-28","1.81.0":"2026-10-27","1.80.0":"2026-10-27","1.79.2":"2026-10-27","1.79.1":"2026-10-27","1.79.0":"2026-10-25","1.78.2":"2026-10-25","1.78.1":"2026-10-25","1.78.0":"2026-10-25","1.77.2":"2026-10-25","1.77.1":"2026-10-25","1.77.0":"2026-10-25","1.76.1":"2026-10-25","1.76.0":"2026-10-25","1.75.1":"2026-10-25","1.75.0":"2026-10-25","1.74.3":"2026-10-25","1.74.2":"2026-10-25","1.74.1":"2026-10-25","1.74.0":"2026-10-25","1.73.2":"2026-10-25","1.73.1":"2026-10-25","1.73.0":"2026-10-25","1.72.1":"2026-10-25","1.72.0":"2026-10-25","1.71.0":"2026-10-25","1.70.2":"2026-10-25","1.70.1":"2026-10-25","1.70.0":"2026-10-25","1.69.3":"2026-10-25","1.69.2":"2026-10-25","1.69.1":"2026-10-25","1.69.0":"2026-10-25","1.68.0":"2026-10-25","1.67.5":"2026-10-25","1.67.4":"2026-10-25","1.67.3":"2026-10-25","1.67.2":"2026-10-25","1.67.1":"2026-10-25","1.67.0":"2026-10-25","1.66.0":"2026-10-25","1.65.1":"2026-10-25","1.65.0":"2026-10-25","1.64.0":"2026-10-24","1.63.0":"2026-10-24","1.62.1":"2026-10-24","1.62.0":"2026-10-24","1.61.1":"2026-10-24","1.61.0":"2026-10-24","1.60.1":"2026-10-24","1.60.0":"2026-10-24","1.59.2":"2026-10-24","1.59.1":"2026-10-24","1.59.0":"2026-10-24","1.58.0":"2026-10-24","1.57.4":"2026-10-24","1.57.3":"2026-10-24","1.57.2":"2026-10-23","1.57.1":"2026-10-23","1.57.0":"2026-10-23","1.56.1":"2026-10-23","1.56.0":"2026-10-23","1.55.1":"2026-10-23","1.55.0":"2026-10-23","1.54.1":"2026-10-23","1.54.0":"2026-10-23","1.53.0":"2026-10-23","1.52.0":"2026-10-22","1.51.0":"2026-10-22","1.50.2":"2026-10-22","1.50.1":"2026-10-22","1.50.0":"2026-10-22","1.49.1":"2026-10-22","1.49.0":"2026-10-20","1.48.0":"2026-10-18","1.47.0":"2026-10-18","1.46.2":"2026-10-18","1.46.1":"2026-10-18","1.46.0":"2026-10-18","1.45.0":"2026-10-18","1.44.1":"2026-10-17","1.44.0":"2026-10-17","1.43.0":"2026-10-17","1.42.1":"2026-10-17","1.42.0":"2026-10-17","1.41.0":"2026-10-17","1.40.1":"2026-10-17","1.40.0":"2026-10-17","1.39.1":"2026-10-17","1.39.0":"2026-10-17","1.38.0":"2026-10-17","1.37.4":"2026-10-17","1.37.3":"2026-10-17","1.37.2":"2026-10-17","1.37.1":"2026-10-17","1.37.0":"2026-10-17","1.36.0":"2026-10-17","1.35.2":"2026-10-17","1.35.1":"2026-10-17","1.35.0":"2026-10-17","1.34.0":"2026-10-17","1.33.1":"2026-10-17","1.33.0":"2026-10-17","1.32.0":"2026-10-17","1.31.0":"2026-10-17","1.30.0":"2026-10-17","1.29.0":"2026-10-17","1.28.0":"2026-10-17","1.27.0":"2026-10-17","1.26.2":"2026-10-17","1.26.1":"2026-10-17","1.26.0":"2026-10-17","1.25.1":"2026-10-17","1.25.0":"2026-10-17","1.24.0":"2026-10-17","1.23.5":"2026-10-17","1.23.4":"2026-10-16","1.23.3":"2026-10-16","1.23.2":"2026-10-16","1.23.1":"2026-10-16","1.23.0":"2026-10-16","1.22.1":"2026-10-16","1.22.0":"2026-10-16","1.21.1":"2026-10-16","1.21.0":"2026-10-16","1.20.0":"2026-10-16","1.19.0":"2026-10-16","1.18.0":"2026-10-16","1.17.0":"2026-10-16","1.16.0":"2026-10-15","1.15.0":"2026-10-15","1.14.0":"2026-10-15","1.13.0":"2026-10-14","1.12.0":"2026-10-14","1.11.0":"2026-10-14","1.10.1":"2026-10-14","1.10.0":"2026-10-14","1.9.4":"2026-10-14","1.9.3":"2026-10-14","1.9.2":"2026-10-14","1.9.1":"2026-10-14","1.9.0":"2026-10-13","1.8.0":"2026-10-13","1.7.1":"2026-10-13","1.7.0":"2026-10-13","1.6.3":"2026-10-13","1.6.2":"2026-10-13","1.6.1":"2026-10-13","1.6.0":"2026-10-13","1.5.0":"2026-10-13","1.4.0":"2026-10-13","1.3.5":"2026-10-13","1.3.4":"2026-10-13","1.3.3":"2026-10-13","1.3.2":"2026-10-13","1.3.1":"2026-10-13","1.3.0":"2026-10-13","1.2.0":"2026-10-13","1.1.0":"2026-10-12","1.0.0":"2026-10-12"};
+const RELEASE_DATES = {"1.92.0":"2026-12-24","1.91.1":"2026-12-24","1.91.0":"2026-12-24","1.90.1":"2026-12-15","1.90.0":"2026-12-15","1.89.1":"2026-12-07","1.89.0":"2026-11-10","1.88.3":"2026-11-10","1.88.2":"2026-11-10","1.88.1":"2026-11-10","1.88.0":"2026-11-10","1.87.2":"2026-11-08","1.87.1":"2026-11-07","1.87.0":"2026-11-07","1.86.0":"2026-11-04","1.85.0":"2026-11-04","1.84.2":"2026-11-04","1.84.1":"2026-11-03","1.84.0":"2026-11-01","1.83.0":"2026-10-30","1.82.2":"2026-10-30","1.82.1":"2026-10-30","1.82.0":"2026-10-28","1.81.0":"2026-10-27","1.80.0":"2026-10-27","1.79.2":"2026-10-27","1.79.1":"2026-10-27","1.79.0":"2026-10-25","1.78.2":"2026-10-25","1.78.1":"2026-10-25","1.78.0":"2026-10-25","1.77.2":"2026-10-25","1.77.1":"2026-10-25","1.77.0":"2026-10-25","1.76.1":"2026-10-25","1.76.0":"2026-10-25","1.75.1":"2026-10-25","1.75.0":"2026-10-25","1.74.3":"2026-10-25","1.74.2":"2026-10-25","1.74.1":"2026-10-25","1.74.0":"2026-10-25","1.73.2":"2026-10-25","1.73.1":"2026-10-25","1.73.0":"2026-10-25","1.72.1":"2026-10-25","1.72.0":"2026-10-25","1.71.0":"2026-10-25","1.70.2":"2026-10-25","1.70.1":"2026-10-25","1.70.0":"2026-10-25","1.69.3":"2026-10-25","1.69.2":"2026-10-25","1.69.1":"2026-10-25","1.69.0":"2026-10-25","1.68.0":"2026-10-25","1.67.5":"2026-10-25","1.67.4":"2026-10-25","1.67.3":"2026-10-25","1.67.2":"2026-10-25","1.67.1":"2026-10-25","1.67.0":"2026-10-25","1.66.0":"2026-10-25","1.65.1":"2026-10-25","1.65.0":"2026-10-25","1.64.0":"2026-10-24","1.63.0":"2026-10-24","1.62.1":"2026-10-24","1.62.0":"2026-10-24","1.61.1":"2026-10-24","1.61.0":"2026-10-24","1.60.1":"2026-10-24","1.60.0":"2026-10-24","1.59.2":"2026-10-24","1.59.1":"2026-10-24","1.59.0":"2026-10-24","1.58.0":"2026-10-24","1.57.4":"2026-10-24","1.57.3":"2026-10-24","1.57.2":"2026-10-23","1.57.1":"2026-10-23","1.57.0":"2026-10-23","1.56.1":"2026-10-23","1.56.0":"2026-10-23","1.55.1":"2026-10-23","1.55.0":"2026-10-23","1.54.1":"2026-10-23","1.54.0":"2026-10-23","1.53.0":"2026-10-23","1.52.0":"2026-10-22","1.51.0":"2026-10-22","1.50.2":"2026-10-22","1.50.1":"2026-10-22","1.50.0":"2026-10-22","1.49.1":"2026-10-22","1.49.0":"2026-10-20","1.48.0":"2026-10-18","1.47.0":"2026-10-18","1.46.2":"2026-10-18","1.46.1":"2026-10-18","1.46.0":"2026-10-18","1.45.0":"2026-10-18","1.44.1":"2026-10-17","1.44.0":"2026-10-17","1.43.0":"2026-10-17","1.42.1":"2026-10-17","1.42.0":"2026-10-17","1.41.0":"2026-10-17","1.40.1":"2026-10-17","1.40.0":"2026-10-17","1.39.1":"2026-10-17","1.39.0":"2026-10-17","1.38.0":"2026-10-17","1.37.4":"2026-10-17","1.37.3":"2026-10-17","1.37.2":"2026-10-17","1.37.1":"2026-10-17","1.37.0":"2026-10-17","1.36.0":"2026-10-17","1.35.2":"2026-10-17","1.35.1":"2026-10-17","1.35.0":"2026-10-17","1.34.0":"2026-10-17","1.33.1":"2026-10-17","1.33.0":"2026-10-17","1.32.0":"2026-10-17","1.31.0":"2026-10-17","1.30.0":"2026-10-17","1.29.0":"2026-10-17","1.28.0":"2026-10-17","1.27.0":"2026-10-17","1.26.2":"2026-10-17","1.26.1":"2026-10-17","1.26.0":"2026-10-17","1.25.1":"2026-10-17","1.25.0":"2026-10-17","1.24.0":"2026-10-17","1.23.5":"2026-10-17","1.23.4":"2026-10-16","1.23.3":"2026-10-16","1.23.2":"2026-10-16","1.23.1":"2026-10-16","1.23.0":"2026-10-16","1.22.1":"2026-10-16","1.22.0":"2026-10-16","1.21.1":"2026-10-16","1.21.0":"2026-10-16","1.20.0":"2026-10-16","1.19.0":"2026-10-16","1.18.0":"2026-10-16","1.17.0":"2026-10-16","1.16.0":"2026-10-15","1.15.0":"2026-10-15","1.14.0":"2026-10-15","1.13.0":"2026-10-14","1.12.0":"2026-10-14","1.11.0":"2026-10-14","1.10.1":"2026-10-14","1.10.0":"2026-10-14","1.9.4":"2026-10-14","1.9.3":"2026-10-14","1.9.2":"2026-10-14","1.9.1":"2026-10-14","1.9.0":"2026-10-13","1.8.0":"2026-10-13","1.7.1":"2026-10-13","1.7.0":"2026-10-13","1.6.3":"2026-10-13","1.6.2":"2026-10-13","1.6.1":"2026-10-13","1.6.0":"2026-10-13","1.5.0":"2026-10-13","1.4.0":"2026-10-13","1.3.5":"2026-10-13","1.3.4":"2026-10-13","1.3.3":"2026-10-13","1.3.2":"2026-10-13","1.3.1":"2026-10-13","1.3.0":"2026-10-13","1.2.0":"2026-10-13","1.1.0":"2026-10-12","1.0.0":"2026-10-12"};
 // ---- 更新履歴（アプリの中で見る。GitHubは開かない） ----
 const HIST_PAGE = 20;
 let histShown = HIST_PAGE;
@@ -1369,6 +1387,10 @@ window.openHistory = () => {
 };
 // アップデート後に一度だけ出すお知らせ（最新版の分だけ書けばOK。無い版はお知らせを出さない）
 const RELEASE_NOTES = {
+  '1.92.0': [
+    '設定とヘルプを、タイトル右のメニューボタンにまとめました。タブは「イベント」「曲マスタ」の2つになります',
+    '設定もヘルプと同じく全画面で開きます。右上の × で、開く前の画面に戻ります'
+  ],
   '1.91.1': [
     'ヘルプの ❔ ボタンを、画面の右端に移しました'
   ],
@@ -4679,8 +4701,20 @@ applyTabOrder();
 })();
 document.getElementById('tab-lives').onclick = () => { structOpen = null; structEdit = false; stOpenSec = null; stTrans = 0; returnToLiveId = null; stockSelectMode = false; stockSelected = new Set(); stopMetro(); stopTimerInterval(); cleanupEmptyLive(); tab='lives'; liveEditId=null; render(); };
 document.getElementById('tab-songs').onclick = () => { structOpen = null; structEdit = false; stOpenSec = null; stTrans = 0; returnToLiveId = null; stopMetro(); stopTimerInterval(); cleanupEmptyLive(); tab='songs'; songForm=null; render(); };
-document.getElementById('help-btn').onclick = () => openHelp();
-document.getElementById('tab-settings').onclick = () => { structOpen = null; structEdit = false; stOpenSec = null; stTrans = 0; returnToLiveId = null; stockSelectMode = false; stockSelected = new Set(); stopMetro(); stopTimerInterval(); cleanupEmptyLive(); tab='settings'; render(); };
+// ---- タイトル右のメニュー（設定・ヘルプ） ----
+const menuBtnEl = document.getElementById('menu-btn'), menuEl = document.getElementById('app-menu');
+function setMenu(open){
+  menuEl.hidden = !open; menuBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false'); menuBtnEl.classList.toggle('open', open);
+  if(open){ menuEl.querySelector('[data-menu="settings"]').classList.toggle('on', tab==='settings'); menuEl.querySelector('[data-menu="help"]').classList.toggle('on', tab==='help'); }
+}
+menuBtnEl.onclick = e => { e.stopPropagation(); setMenu(menuEl.hidden); };
+menuEl.addEventListener('click', e => { const b = e.target.closest('[data-menu]'); if(!b) return; setMenu(false); if(b.dataset.menu==='settings') openSettings(); else openHelp(); });
+document.addEventListener('click', e => { if(!menuEl.hidden && !menuEl.contains(e.target) && e.target!==menuBtnEl) setMenu(false); });
+document.addEventListener('keydown', e => {
+  if(e.key!=='Escape') return;
+  if(!menuEl.hidden){ setMenu(false); return; }
+  if((tab==='settings' || tab==='help') && !document.querySelector('.modal-overlay') && !(e.target && e.target.matches && e.target.matches('input, textarea, select'))) closeFsPage();
+});
 
 // ---- アプリのヒント文（タイトルの下の一文。設定 →「表示」で変更可。空なら初期の文） ----
 const DEFAULT_TAGLINES = [
@@ -4761,7 +4795,8 @@ function updateHeaderStick(){
     const safe = Math.max(0, (parseFloat(cs.paddingTop) || 0) - 22);   // 上の余白のうち、ノッチ（safe-area）の分
     // ホーム画面のアプリ（ノッチあり）では、時計の下にiPhoneのぼかしがかかるので、タブはその下（少し空けた位置）で止める
     const gap = safe > 0 ? 24 : 0;
-    document.documentElement.classList.toggle('has-safe-top', safe > 0);   // 時計の下をふさぐ（上のCSS）のは、ノッチ分の余白があるときだけ
+    document.documentElement.classList.toggle('has-safe-top', safe > 0);
+    hd.style.setProperty('--nav-top', nav.offsetTop + 'px'); hd.style.setProperty('--nav-h', nav.offsetHeight + 'px');   // 時計の下をふさぐ（上のCSS）のは、ノッチ分の余白があるときだけ
     off = Math.max(0, nav.offsetTop - safe - gap);
   }
   document.documentElement.style.setProperty('--hdr-top', -off + 'px');
@@ -4780,6 +4815,7 @@ function fadeHeader(){
   const off = headerHideAmount(), hd = document.querySelector('header'); if(!hd) return;
   const o = off > 0 ? Math.max(0, Math.min(1, 1 - window.scrollY / (off * 0.7))) : 1;
   hd.style.setProperty('--hdr-fade', String(Math.round(o * 100) / 100));
+  hd.classList.toggle('menu-docked', off > 0 && o <= 0.02);
 }
 function snapHeader(){
   if(hdrTouching || structOpen) return;
@@ -4799,8 +4835,7 @@ function render(){
   document.body.dataset.view = structOpen ? 'struct' : tab==='lives' ? (liveEditId ? 'live' : 'lives') : tab;   // 画面ごとのレイアウト用
   document.getElementById('tab-lives').classList.toggle('active', tab==='lives');
   document.getElementById('tab-songs').classList.toggle('active', tab==='songs');
-  document.getElementById('tab-settings').classList.toggle('active', tab==='settings');
-  document.getElementById('help-btn').classList.toggle('active', tab==='help');
+  document.body.classList.toggle('fs-page', (tab==='settings' || tab==='help') && !structOpen);   // 設定・ヘルプは全画面
   if(tab==='help' && !structOpen){ renderHelp(); }
   else if(structOpen && (tab==='lives' || (tab==='songs' && stFromStock()))) renderStruct();
   else if(tab==='lives' && liveEditId) renderLiveEdit();
@@ -4808,14 +4843,14 @@ function render(){
   else if(tab==='songs') renderSongs();
   else renderSettings();
   const upd = installBarHtml() + newVersionBarHtml() + updateNoticeHtml();
-  if(upd) main.insertAdjacentHTML('afterbegin', upd);
+  if(upd){ const fb = main.querySelector(':scope > .fs-bar'); if(fb) fb.insertAdjacentHTML('afterend', upd); else main.insertAdjacentHTML('afterbegin', upd); }
   document.body.classList.toggle('cards-min', cardMode==='min');
   document.body.classList.toggle('cards-bk', cardMode==='bk');
   if(metroPanel) renderMetroSheet();
   stCleanupOutside();
 }
 
-// ---------- ヘルプ（タイトル右横の❔から。設定とは分けて、使い方・困ったとき・フィードバックをまとめる） ----------
+// ---------- ヘルプ（右上のメニューから。設定とは分けて、使い方・困ったとき・フィードバックをまとめる） ----------
 const APP_FAQ = [
   ['データはどこに保存される？', 'この端末のブラウザの中だけです。サーバーには送られず、登録やログインもいりません。'],
   ['機種変更や、別の端末で使いたい', '今の端末で、設定 →「バックアップ・CSV」→「バックアップ」でファイルに書き出し、新しい端末でそのファイルを「復元」してください。'],
@@ -4826,18 +4861,33 @@ const APP_FAQ = [
   ['新しいバージョンにならない', '設定 →「アプリの更新」→「更新を確認」で、最新版に切り替えられます。'],
   ['お金はかかる？', 'かかりません。広告もありません。']
 ];
-let helpFrom = null, helpOpen = store.get('setlist_help_open', ['about']);
-window.openHelp = () => {
-  if(tab==='help'){ closeHelp(); return; }
-  structOpen = null; structEdit = false; stOpenSec = null; stTrans = 0; returnToLiveId = null; stockSelectMode = false; stockSelected = new Set(); stopMetro(); stopTimerInterval(); cleanupEmptyLive();
-  helpFrom = tab; tab = 'help'; render(); window.scrollTo(0, 0);
+let helpOpen = store.get('setlist_help_open', ['about']);
+// 設定・ヘルプ（全画面）を開く・閉じる：閉じると、開く前の画面とスクロール位置に戻る
+let fsFrom = null, fsScrollY = 0;
+function openFsPage(which){
+  if(tab===which) return;
+  if(tab!=='settings' && tab!=='help'){
+    fsFrom = {tab, liveEditId, structOpen: structOpen ? Object.assign({}, structOpen) : null}; fsScrollY = window.pageYOffset || 0;
+    if(structOpen){ stopMetro(); }
+  }
+  structOpen = null; structEdit = false; stOpenSec = null; stTrans = 0; stockSelectMode = false; stockSelected = new Set(); stopTimerInterval();
+  tab = which; render(); window.scrollTo(0, 0);
+}
+window.openHelp = () => openFsPage('help');
+window.openSettings = () => openFsPage('settings');
+window.closeFsPage = () => {
+  const f = fsFrom; fsFrom = null;
+  tab = f && f.tab ? f.tab : tabOrder[0];
+  if(f){ liveEditId = f.liveEditId; if(f.structOpen) structOpen = f.structOpen; }
+  render(); window.scrollTo(0, fsScrollY || 0);
 };
-window.closeHelp = () => { tab = (helpFrom && helpFrom!=='help') ? helpFrom : 'lives'; helpFrom = null; render(); window.scrollTo(0, 0); };
+window.closeHelp = window.closeFsPage;
+const fsBarHtml = title => `<div class="fs-bar"><h2>${title}</h2><button type="button" class="fs-x" onclick="closeFsPage()" aria-label="閉じる" title="閉じる">×</button></div>`;
 function renderHelp(){
   const acc = (id, title, sub, inner) => `<details class="panel set-acc" data-hacc="${id}" ${helpOpen.includes(id) ? 'open' : ''}>
     <summary><span class="set-acc-t">${title}</span><span class="set-acc-s">${sub}</span></summary>
     <div class="set-acc-body">${inner}</div></details>`;
-  main.innerHTML = `<div class="help-top"><button type="button" class="btn back-btn" onclick="closeHelp()">← もどる</button><h2>ヘルプ</h2></div>
+  main.innerHTML = `${fsBarHtml('ヘルプ')}
   ${acc('about', '何をするアプリ？', '特徴・主な使い方', `
     <div class="about-h">特徴</div>
     <div class="tips-list">${APP_FEATURES.map(([t, d]) => `<div class="tip-item"><div class="tip-t">${esc(t)}</div><div class="tip-d">${esc(d)}</div></div>`).join('')}</div>
@@ -4850,6 +4900,7 @@ function renderHelp(){
     <div class="hint" style="margin-top:0">使ってみた感想や「ここが使いにくい」「動かない」などは、下のフォームから気軽にどうぞ。不具合の場合は、どの画面で何をしたかを書いてもらえると助かります。</div>
     <div class="hint" style="margin-top:0">アプリのバージョンと使っている端末・ブラウザは、自動で一緒に送られます（${esc('v' + APP_VERSION + ' / ' + feedbackDeviceInfo())}）。名前や登録したデータは送られません。</div>
     <a class="btn btn-block feedback-btn" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">感想を送る</a>`)}
+  <button type="button" class="btn btn-block" style="margin-top:16px" onclick="closeFsPage()">閉じる</button>
   <div class="app-version">バージョン ${APP_VERSION}（${APP_RELEASE_DATE}）</div>`;
   main.querySelectorAll('details[data-hacc]').forEach(d => d.addEventListener('toggle', () => {
     const id = d.dataset.hacc; helpOpen = helpOpen.filter(x => x!==id); if(d.open) helpOpen.push(id);
@@ -7179,10 +7230,6 @@ function renderSettings(){
       <div class="qr-url mono">${esc(SHARE_URL)}</div>
     </div></div>
 `) : ''}
-  ${acc('help', 'ヘルプ', '使い方・こんな時は？・よくある質問・作者へのフィードバック', `
-    <div class="hint" style="margin-top:0">アプリの使い方や困ったときの答え、作者へのフィードバックは「ヘルプ」にまとめています。タイトル右横の ❔ からも開けます。</div>
-    <button type="button" class="btn btn-block" style="margin-bottom:0" onclick="openHelp()">ヘルプを開く</button>
-`)}
   ${acc('sample', 'サンプルデータ', 'バンド編成・ピアノ演奏会', `
     <div class="settings-btn-row">
       <button type="button" class="btn" onclick="loadSampleData('band')">バンド編成</button>
@@ -7208,10 +7255,10 @@ function renderSettings(){
   ${updateBoxHtml()}
   <div class="app-version">バージョン ${APP_VERSION}（${APP_RELEASE_DATE}）</div>`;
   if(split && !navItems.some(n => n.id===setSplitSel)){ setSplitSel = 'display'; }
-  main.innerHTML = split ? `<div class="set-split">
+  main.innerHTML = fsBarHtml('設定') + (split ? `<div class="set-split">
     <nav class="set-nav" aria-label="設定の項目">${navItems.map(n => n.group ? `<div class="set-nav-group">${n.group}</div>` : `<button type="button" class="${n.cls}${n.id===setSplitSel ? ' on' : ''}" data-sec="${n.id}" onclick="selectSetSec('${n.id}')" aria-current="${n.id===setSplitSel}"><span class="t">${n.title}</span><span class="s">${n.sub}</span></button>`).join('')}</nav>
     <div class="set-pane">${setBody}</div>
-  </div>` : setBody;
+  </div>` : setBody);
   if(split && !main.querySelector('.set-sec.on')){ const f = main.querySelector('.set-sec'); if(f) f.classList.add('on'); }
 
   main.querySelectorAll('details.set-acc').forEach(d => d.addEventListener('toggle', () => {
@@ -8070,7 +8117,7 @@ function applyBackup(obj){
 }
 try{ if(sessionStorage.getItem('setlist_restored')){ sessionStorage.removeItem('setlist_restored'); setTimeout(() => showToast('バックアップから復元しました。設定 →「バックアップ・CSV」の「復元前に戻す」で元に戻せます。'), 300); } }catch(e){}
 
-if(brokenData.length) setTimeout(() => alertBox(`保存されていた${brokenData.join('・')}のデータを読み込めませんでした。\n元のデータは消さずに、この端末の中に控えとして残してあります。\nバックアップがあれば、設定 →「バックアップ・CSV」の「復元」で戻せます。困ったときは、タイトル右横の ❔（ヘルプ）→「作者へのフィードバック」から知らせてください。`), 400);
+if(brokenData.length) setTimeout(() => alertBox(`保存されていた${brokenData.join('・')}のデータを読み込めませんでした。\n元のデータは消さずに、この端末の中に控えとして残してあります。\nバックアップがあれば、設定 →「バックアップ・CSV」の「復元」で戻せます。困ったときは、右上のメニュー →「ヘルプ」→「作者へのフィードバック」から知らせてください。`), 400);
 window.resetAllData = () => {
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay';
